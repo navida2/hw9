@@ -28,4 +28,13 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
     return distance;
 }
 vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector<int>& previous, int destination);
-void print_path(const vector<int>& v, int total);
+
+void print_path(const vector<int>& v, int total){
+    for(size_t i=0; i<path.size();++i){
+        cout<<path[i];
+        if(i!=path.size()-1){
+            cout<<"->";
+        }
+    }
+    cout<<endl;
+}
