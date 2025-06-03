@@ -1,0 +1,2 @@
+CXX = g++
+CXXFLAGS=-ggdb -std=c++20 -Wall -Wextra -Werror -Wfatal-errors -pedantic

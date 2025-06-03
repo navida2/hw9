@@ -1,5 +1,5 @@
 #include "ladder.h"
-#include <iosteam>
+#include <iostream>
 #include <fstream>
 #include <vector>
 
@@ -11,15 +11,15 @@ bool edit_distance_within(const std::string& str1, const std::string& str2, int 
     vector<vector<int>> nums(str1.size()+1, vector<int>(str2.size()+1));
     int distance =0;
     //put data into 
-    for (int i=1;i<str1.size()+1; i++){
+    for (size_t i=1;i<str1.size()+1; i++){
         nums[i][0] = i;
     }
 
-    for (int j=1;j<str2.size()+1; j++){
+    for (size_t j=1;j<str2.size()+1; j++){
         nums[0][j] = j;
     }
-    for(int i=1; i<str1.size()+1;i++){
-        for(int j =1; j<str2.size()+1; j++){
+    for(size_t i=1; i<str1.size()+1;i++){
+        for(size_t j =1; j<str2.size()+1; j++){
             //here is the data insertions
             if(str1[i-1]==str2[j-1]){
                 distance = 0;
@@ -47,7 +47,7 @@ vector<string> generate_word_ladder(const string& begin_word, const string& end_
         lad_queue.pop();
         string ending = ladder.back();
 
-        for(string& word: word_list){
+        for(const string& word: word_list){
             if(is_adjacent(ending, word) && visited.find(word) ==visited.end()){
                 visited.insert(word);
                 vector<string> ladder_2 = ladder;
@@ -76,7 +76,7 @@ void load_words(set<string> & word_list, const string& file_name){
     }
 }
 void print_word_ladder(const vector<string>& ladder){
-    for(int i=0;i<ladder.size();i++){
+    for(size_t i=0;i<ladder.size();i++){
         cout<<ladder[i];
         if(i!=ladder.size()-1){
             cout<<"->";
@@ -90,7 +90,7 @@ void verify_word_ladder() {
 
     set<string> word_list;
 
-    load_words(word_list, "words.txt");
+    load_words(word_list, "src/words.txt");
 
     my_assert(generate_word_ladder("cat", "dog", word_list).size() == 4);
 
