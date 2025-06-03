@@ -1,11 +1,37 @@
 #include "ladder.h"
 #include <iosteam>
 #include <fstream>
+#include <vector>
 
 void error(string word1, string word2, string msg){
     cout<<"Error with : "<<word1<<" and "<<word2<<" "<<msg<<endl;
 }
-bool edit_distance_within(const std::string& str1, const std::string& str2, int d);
+bool edit_distance_within(const std::string& str1, const std::string& str2, int d){
+    //ed discussions said to use levenshtein distance algo for this
+    vector<vector<int>> nums(str1.size()+1, vector<int>(str2.size()+1));
+    int distance =0;
+    //put data into 
+    for (int i=1;i<str1.size()+1; i++){
+        nums[i][0] = i;
+    }
+
+    for (int j=1;j<str2.size()+1; j++){
+        nums[0][j] = j;
+    }
+    for(int i=1; i<str1.size()+1;i++){
+        for(int j =1; j<str2.size()+1; j++){
+            //here is the data insertions
+            if(str1[i-1]==str2[j-1]){
+                distance = 0;
+            }
+            else{
+                distance =1;
+            }
+            nums[i][j] = min({nums[i-1][j]+1, nums[i][j-1]+1, nums[i-1][j-1]+distance});
+        }
+    }
+    return (nums[str1.size()][str2.size()] <=d);
+}
 bool is_adjacent(const string& word1, const string& word2);
 
 vector<string> generate_word_ladder(const string& begin_word, const string& end_word, const set<string>& word_list);
