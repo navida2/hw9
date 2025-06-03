@@ -7,14 +7,25 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
     vector<bool> visited(n, false); //same here brocahcho except its false
     priority_queue<pair<int,int>, vector<pair<int,int>>, greater<pair<int,int>>> pq;
     
-    G.distance[source] = 0;
+    distance[source] = 0;
     pq.push({0, source});
     while(!pq.empty()){
-        int u = pq.top.second; //cuz {u,v}
+        int u = pq.top().second; //cuz {u,v}
         if (visited[u]){
-            continue
+            continue;
         }
+        visited[u] = true;
+        for (auto e: G[u]){
+            int v= e.dst;
+            int weight = e.weight;
+            if(!visited[v] && distance[u]+weight<distance[v]){
+                distance[v] = distance[u] + weight;
+                previous[v] = u;
+                pq.push({distance[v],v});
+            }
+        } 
     }
+    return distance;
 }
 vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector<int>& previous, int destination);
 void print_path(const vector<int>& v, int total);
