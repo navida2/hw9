@@ -36,7 +36,33 @@ bool is_adjacent(const string& word1, const string& word2){
     return edit_distance_within(word1,word2,1);
 }
 
-vector<string> generate_word_ladder(const string& begin_word, const string& end_word, const set<string>& word_list);
+vector<string> generate_word_ladder(const string& begin_word, const string& end_word, const set<string>& word_list){
+    queue<vector<string>> lad_queue;
+    lad_queue.push({begin_word});
+    set<string> visited;
+    visited.insert(begin_word);
+    
+    while(!lad_queue.empty()){
+        vector<string> ladder = lad_queue.front();
+        lad_queue.pop();
+        string ending = ladder.back();
+
+        for(string& word: word_list){
+            if(is_adjacent(ending, word) && visited.find(word) ==visited.end()){
+                visited.insert(word);
+                vector<string> ladder_2 = ladder;
+
+                ladder_2.push_back(word);
+                if(word==end_word){
+                    return ladder_2;
+                }
+                lad_queue.push(ladder_2);
+            }
+        }
+    }
+    return{};
+
+}
 
 void load_words(set<string> & word_list, const string& file_name){
     ifstream file(file_name);
