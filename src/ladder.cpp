@@ -22,19 +22,19 @@ bool edit_distance_within(const std::string& str1, const std::string& str2, int 
 
     //now CHECK IF LETTERS ADDED OR DELETED
     string longs;
-    string short;
+    string shorts;
     if (str1.length()>str2.length()){
         longs = str1;
-        short = str2;
+        shorts = str2;
     }
     else{
         longs = str2;
-        short = str1;
+        shorts = str1;
     }
     int i =0;
     int differnces =0;
     for(int j=0;j<longs.length();++j){
-        if(i<short.length()&&longs[j]==short[i]){
+        if(i<shorts.length()&&longs[j]==shorts[i]){
             i+=1;
         }
         else{
