@@ -17,7 +17,7 @@ bool edit_distance_within(const std::string& str1, const std::string& str2, int 
                 number_of_differences+=1;
             }
         }
-        return number_of_differences ==1;
+        return number_of_differences <=d;
     }
 
     //now CHECK IF LETTERS ADDED OR DELETED
