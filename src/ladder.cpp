@@ -8,35 +8,23 @@ void error(string word1, string word2, string msg){
 }
 bool edit_distance_within(const std::string& str1, const std::string& str2, int d){
     //ed discussions said to use levenshtein distance algo for this
-    vector<vector<int>> nums(str1.size()+1, vector<int>(str2.size()+1));
-    int distance =0;
-    //put data into 
-    for (size_t i=1;i<str1.size()+1; i++){
-        nums[i][0] = i;
-    }
-
-    for (size_t j=1;j<str2.size()+1; j++){
-        nums[0][j] = j;
-    }
-    for(size_t i=1; i<str1.size()+1;i++){
-        for(size_t j =1; j<str2.size()+1; j++){
-            //here is the data insertions
-            if(str1[i-1]==str2[j-1]){
-                distance = 0;
+    //d is always 1
+    if(str1.length()==str2.length()){
+        int number_of_differences=0;
+        for (int i=0; i<str1.length();++i){
+            if(str1[i] != str2[i]){
+                number_of_differences+=1;
             }
-            else{
-                distance =1;
-            }
-            nums[i][j] = min({nums[i-1][j]+1, nums[i][j-1]+1, nums[i-1][j-1]+distance});
         }
+        return number_of_differences ==1;
     }
-    return (nums[str1.size()][str2.size()] <=d);
 }
 bool is_adjacent(const string& word1, const string& word2){
     return edit_distance_within(word1,word2,1);
 }
 
 vector<string> generate_word_ladder(const string& begin_word, const string& end_word, const set<string>& word_list){
+    //adopted the psuedo code but ed discussion said i need to change it so is_adj isnt called erverytime but is_adj takes a while
     if(word_list.find(end_word)==word_list.end()){
         return {};
     }
