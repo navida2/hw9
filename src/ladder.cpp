@@ -7,8 +7,9 @@ void error(string word1, string word2, string msg){
     cout<<"Error with : "<<word1<<" and "<<word2<<" "<<msg<<endl;
 }
 bool edit_distance_within(const std::string& str1, const std::string& str2, int d){
-    //ed discussions said to use levenshtein distance algo for this
+    //ed discussions said to use levenshtein distance algo for this but app it takes to long
     //d is always 1
+    //okok so first chechk if same size have more than one differnce then check if a letter was deleted ot sum
     if(str1.length()==str2.length()){
         int number_of_differences=0;
         for (int i=0; i<str1.length();++i){
@@ -18,6 +19,33 @@ bool edit_distance_within(const std::string& str1, const std::string& str2, int 
         }
         return number_of_differences ==1;
     }
+
+    //now CHECK IF LETTERS ADDED OR DELETED
+    string longs;
+    string short;
+    if (str1.length()>str2.length()){
+        longs = str1;
+        short = str2;
+    }
+    else{
+        longs = str2;
+        short = str1;
+    }
+    int i =0;
+    int differnces =0;
+    for(int j=0;j<longs.length();++j){
+        if(i<short.length()&&longs[j]==short[i]){
+            i+=1;
+        }
+        else{
+            if(differnces>0){
+                return false;
+
+            }
+            differnces+=1;
+        }
+    }
+    return true;
 }
 bool is_adjacent(const string& word1, const string& word2){
     return edit_distance_within(word1,word2,1);
