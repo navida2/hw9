@@ -1,4 +1,5 @@
 #include "dijkstras.h"
+#include "algorithm"
 
 vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& previous){
     int n = G.size();
@@ -11,6 +12,7 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
     pq.push({0, source});
     while(!pq.empty()){
         int u = pq.top().second; //cuz {u,v} //come back to this
+        pq.pop();
         if (visited[u]){
             continue;
         }
@@ -29,19 +31,27 @@ vector<int> dijkstra_shortest_path(const Graph& G, int source, vector<int>& prev
 }
 vector<int> extract_shortest_path(const vector<int>& /*distances*/, const vector<int>& previous, int destination){
     vector<int> p;
-    for(int i=destination; i!=-2; v = previous[v]){
-        p.push_back(v);
+    for(int i=destination; i!=-1; i = previous[i]){
+        p.push_back(i);
     }
-    reverse(path.begin(), path.end());
-    return path
+    reverse(p.begin(), p.end());
+    return p;
 }
 
 void print_path(const vector<int>& v, int total){
-    for(size_t i=0; i<path.size();++i){
-        cout<<path[i];
-        if(i!=path.size()-1){
+    for(size_t i=0; i<v.size();++i){
+        cout<<v[i];
+        if(i!=v.size()-1){
             cout<<"->";
         }
     }
-    cout<<endl;
+    cout<<"Cost: "<<total<<endl;
+}
+
+void file_to_graph(string filename, Graph & G){
+    ifstream in(filename);
+    if(!in.is_open()){
+        exit(1);
+    }
+    in>>G;//come back and add sad path
 }
