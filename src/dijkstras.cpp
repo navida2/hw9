@@ -45,8 +45,8 @@ void print_path(const vector<int>& v, int total){
             cout<<" ";
         }
     }
-    cout<<endl;
-    cout<<"Total cost is "<<total<<endl;
+    cout<<" \n";
+    cout<<"Total cost is "<<total<<"\n";
 }
 
 void file_to_graph(string filename, Graph & G){
